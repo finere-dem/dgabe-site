@@ -1,0 +1,176 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import {
+  recensementNational, totalBatiments, totalConcessions, evaluations, recensementExterieur, portefeuille, fmt, milliards,
+} from '../data/chiffres';
+
+const maxBat = Math.max(...recensementNational.map((r) => r.batiments));
+const totalExtBat = recensementExterieur.reduce((a, r) => a + r.batiments, 0);
+const totalExtConc = recensementExterieur.reduce((a, r) => a + r.concessions, 0);
+const totalExtVal = recensementExterieur.reduce((a, r) => a + r.valeur, 0);
+const repartition = [
+  { libelle: "Sociétés d'économie mixte", n: portefeuille.economieMixte, classe: 'c1' },
+  { libelle: "Sociétés d'État", n: portefeuille.societesEtat, classe: 'c2' },
+  { libelle: 'Établissements publics à caractère industriel et commercial', n: portefeuille.epic, classe: 'c3' },
+];
+---
+<Base titre="Chiffres clés" description="Recensement et évaluation du patrimoine bâti de l'État malien, portefeuille public et dividendes : les chiffres clés de la DGABE.">
+  <PageHero
+    surtitre="Données publiques"
+    titre="Chiffres clés"
+    chapo="Résultats des opérations de recensement et d'évaluation du patrimoine bâti de l'État, au Mali et à l'étranger, et situation du portefeuille public."
+  />
+
+  <section class="section" aria-labelledby="t-bati">
+    <div class="conteneur">
+      <p class="surtitre">Patrimoine bâti, territoire national</p>
+      <h2 id="t-bati">{fmt(totalBatiments)} bâtiments dans {fmt(totalConcessions)} concessions</h2>
+      <p class="chapo">
+        Pour tenir le sommier de consistance du patrimoine bâti, la DGABE a recensé le District de Bamako en 2013, puis
+        les régions de Kayes, Koulikoro, Sikasso et Ségou à partir de 2016. Le patrimoine immobilier de l'État se compose
+        de bâtiments issus de la période coloniale et de bâtiments acquis par l'État : bureaux, logements, écoles, centres
+        de santé, équipements sportifs et culturels.
+      </p>
+
+      <div class="barres" aria-hidden="true">
+        {recensementNational.map((r) => (
+          <div class="barre">
+            <span class="barre__zone">{r.zone}</span>
+            <span class="barre__piste"><span class:list={['barre__rempli', `w-${Math.round((r.batiments / maxBat) * 20) * 5}`]}></span></span>
+            <span class="barre__val">{fmt(r.batiments)}</span>
+          </div>
+        ))}
+      </div>
+
+      <div class="tableau-wrap">
+        <table>
+          <caption>Résultats du recensement national</caption>
+          <thead><tr><th scope="col">Zone</th><th scope="col">Début</th><th scope="col" class="num">Concessions</th><th scope="col" class="num">Bâtiments</th></tr></thead>
+          <tbody>
+            {recensementNational.map((r) => (
+              <tr><th scope="row">{r.zone}</th><td>{r.annee}</td><td class="num">{fmt(r.concessions)}</td><td class="num">{fmt(r.batiments)}</td></tr>
+            ))}
+          </tbody>
+          <tfoot><tr><th scope="row">Total</th><td></td><td class="num">{fmt(totalConcessions)}</td><td class="num">{fmt(totalBatiments)}</td></tr></tfoot>
+        </table>
+      </div>
+      <p class="note">
+        Ce recensement n'inclut pas les bâtiments des sociétés d'État ni des établissements publics à caractère
+        industriel et commercial. Son extension aux autres régions est nécessaire pour compléter les données.
+      </p>
+
+      <h3 class="mt">Évaluations réalisées</h3>
+      <div class="grille">
+        {evaluations.map((e) => (
+          <div class="carte eval">
+            <span class="eval__zone">{e.zone}</span>
+            <span class="eval__val">{milliards(e.valeur)} <small>milliards F CFA</small></span>
+            <span class="eval__nature">{e.nature}</span>
+            <span class="eval__exact">{fmt(e.valeur)} F CFA</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--blanc" aria-labelledby="t-ext">
+    <div class="conteneur">
+      <p class="surtitre">Patrimoine bâti à l'étranger</p>
+      <h2 id="t-ext">Phase pilote 2022 : trois pays</h2>
+      <p class="chapo">Du 26 juin au 5 juillet 2022, une phase pilote de recensement et d'évaluation a porté sur les biens de l'État malien en Côte d'Ivoire, en Guinée et en Mauritanie.</p>
+      <div class="tableau-wrap">
+        <table>
+          <caption>Recensement et évaluation à l'étranger (2022)</caption>
+          <thead><tr><th scope="col">Pays</th><th scope="col" class="num">Concessions</th><th scope="col" class="num">Bâtiments</th><th scope="col" class="num">Valeur (F CFA)</th></tr></thead>
+          <tbody>
+            {recensementExterieur.map((r) => (
+              <tr><th scope="row">{r.pays}</th><td class="num">{r.concessions}</td><td class="num">{r.batiments}</td><td class="num">{fmt(r.valeur)}</td></tr>
+            ))}
+          </tbody>
+          <tfoot><tr><th scope="row">Total</th><td class="num">{totalExtConc}</td><td class="num">{totalExtBat}</td><td class="num">{fmt(totalExtVal)}</td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="t-pf">
+    <div class="conteneur">
+      <p class="surtitre">Portefeuille de l'État</p>
+      <h2 id="t-pf">{portefeuille.total} sociétés et entreprises publiques au plan national</h2>
+      <div class="pf">
+        <div>
+          <div class="empile" aria-hidden="true">
+            {repartition.map((r) => <span class:list={['empile__seg', r.classe, `f-${r.n}`]}></span>)}
+          </div>
+          <ul class="legende">
+            {repartition.map((r) => (
+              <li><span class:list={['puce', r.classe]} aria-hidden="true"></span><strong>{r.n}</strong> {r.libelle}</li>
+            ))}
+          </ul>
+          <p>
+            La part de l'État dans les sociétés d'économie mixte varie de {portefeuille.partMin} à {portefeuille.partMax}.
+            À l'international, le Mali détient des actions dans {portefeuille.societesExterieur} sociétés identifiées à ce jour.
+          </p>
+          <p class="note">
+            La DGABE représente l'État aux assemblées générales des sociétés d'État et d'économie mixte, sur pouvoirs du
+            ministre chargé des participations de l'État. Elle ne siège pas dans leurs conseils d'administration.
+          </p>
+        </div>
+        <div class="carte dividende">
+          <span class="dividende__lib">Dividendes versés à l'État en {portefeuille.annee}</span>
+          <span class="dividende__val">{milliards(portefeuille.dividendes)} <small>milliards F CFA</small></span>
+          <span class="dividende__exact">{fmt(portefeuille.dividendes)} F CFA</span>
+          <hr />
+          <span class="dividende__lib">dont sociétés établies à l'extérieur</span>
+          <span class="dividende__val petit">{milliards(portefeuille.dividendesExterieur)} <small>milliards F CFA</small></span>
+        </div>
+      </div>
+      <p class="note">Source : DGABE. Données à actualiser à chaque nouvelle publication officielle.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .mt { margin-top: var(--s-7); }
+  .note { font-size: var(--t-sm); color: var(--muet); margin-top: var(--s-4); max-width: 80ch; }
+  .barres { display: grid; gap: var(--s-3); margin: var(--s-6) 0; }
+  .barre { display: grid; grid-template-columns: 180px 1fr 80px; align-items: center; gap: var(--s-4); font-size: var(--t-sm); }
+  .barre__piste { display: block; height: 14px; background: var(--vert-100); border-radius: 999px; overflow: hidden; }
+  .barre__rempli { display: block; height: 100%; background: linear-gradient(90deg, var(--vert-600), var(--vert-800)); border-radius: 999px; transform-origin: left; }
+  .barre__val { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--vert-900); }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .barre__rempli { animation: grandir linear both; animation-timeline: view(); animation-range: entry 10% cover 30%; }
+    }
+  }
+  @keyframes grandir { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  /* Largeurs par pas de 5 % (aucun style en ligne, compatible CSP) */
+  .w-5 { width: 5%; } .w-10 { width: 10%; } .w-15 { width: 15%; } .w-20 { width: 20%; } .w-25 { width: 25%; }
+  .w-30 { width: 30%; } .w-35 { width: 35%; } .w-40 { width: 40%; } .w-45 { width: 45%; } .w-50 { width: 50%; }
+  .w-55 { width: 55%; } .w-60 { width: 60%; } .w-65 { width: 65%; } .w-70 { width: 70%; } .w-75 { width: 75%; }
+  .w-80 { width: 80%; } .w-85 { width: 85%; } .w-90 { width: 90%; } .w-95 { width: 95%; } .w-100 { width: 100%; }
+
+  .eval { display: flex; flex-direction: column; gap: 4px; }
+  .eval__zone { font-weight: 650; color: var(--vert-800); }
+  .eval__val { font-family: var(--f-titre); font-size: var(--t-2xl); font-weight: 700; color: var(--vert-900); font-variant-numeric: tabular-nums; }
+  .eval__val small, .dividende__val small { font-family: var(--f-texte); font-size: var(--t-sm); font-weight: 500; color: var(--muet); }
+  .eval__nature { font-size: var(--t-sm); color: var(--encre-2); }
+  .eval__exact, .dividende__exact { font-size: var(--t-xs); color: var(--muet); font-variant-numeric: tabular-nums; }
+
+  .pf { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--s-7); align-items: start; margin-top: var(--s-5); }
+  .empile { display: flex; height: 28px; border-radius: 6px; overflow: hidden; margin-bottom: var(--s-4); gap: 2px; }
+  .empile__seg { display: block; }
+  .f-33 { flex: 33; } .f-10 { flex: 10; } .f-9 { flex: 9; }
+  .c1 { background: var(--vert-700); } .c2 { background: var(--or-500); } .c3 { background: var(--rouge-600); }
+  .legende { list-style: none; padding: 0; }
+  .legende li { display: flex; align-items: center; gap: var(--s-2); }
+  .puce { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+  .dividende { display: flex; flex-direction: column; gap: 4px; border-top: 4px solid var(--or-500); }
+  .dividende__lib { font-size: var(--t-sm); color: var(--muet); }
+  .dividende__val { font-family: var(--f-titre); font-size: var(--t-3xl); font-weight: 700; color: var(--vert-900); line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .dividende__val.petit { font-size: var(--t-xl); }
+  .dividende hr { border: 0; border-top: 1px solid var(--trait); width: 100%; margin: var(--s-4) 0; }
+  @media (max-width: 900px) { .pf { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .barre { grid-template-columns: 1fr 64px; } .barre__zone { grid-column: 1 / -1; } }
+</style>

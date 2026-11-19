@@ -1,0 +1,45 @@
+---
+interface Props {
+  titre: string;
+  surtitre?: string;
+  chapo?: string;
+  fil?: { label: string; href?: string }[];
+}
+const { titre, surtitre, chapo, fil = [] } = Astro.props;
+const elements = [{ label: 'Accueil', href: '/' }, ...fil, { label: titre }];
+---
+<section class="page-hero">
+  <div class="conteneur">
+    <nav class="fil" aria-label="Fil d'Ariane">
+      <ol>
+        {elements.map((e, i) => (
+          <li>{e.href && i < elements.length - 1 ? <a href={e.href}>{e.label}</a> : <span aria-current="page">{e.label}</span>}</li>
+        ))}
+      </ol>
+    </nav>
+    {surtitre && <p class="surtitre">{surtitre}</p>}
+    <h1>{titre}</h1>
+    {chapo && <p class="chapo">{chapo}</p>}
+    <slot />
+  </div>
+</section>
+<style>
+  .page-hero {
+    position: relative;
+    padding-block: var(--s-7) var(--s-8);
+    background:
+      linear-gradient(to bottom, transparent 60%, var(--papier)),
+      repeating-linear-gradient(0deg, rgb(11 93 59 / 5%) 0 1px, transparent 1px 32px),
+      repeating-linear-gradient(90deg, rgb(11 93 59 / 5%) 0 1px, transparent 1px 32px),
+      var(--vert-50);
+    border-bottom: 1px solid var(--trait);
+  }
+  .page-hero h1 { max-width: 22ch; font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem); }
+  .page-hero .chapo { margin: 0; }
+  .fil ol { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0 0 var(--s-6); font-size: var(--t-xs); color: var(--muet); }
+  .fil li { margin: 0; display: inline-flex; align-items: center; gap: 6px; }
+  .fil li + li::before { content: '/'; color: var(--trait-fort); }
+  .fil a { color: var(--muet); }
+  .fil a:hover { color: var(--vert-800); }
+  .fil [aria-current] { color: var(--encre-2); font-weight: 600; }
+</style>

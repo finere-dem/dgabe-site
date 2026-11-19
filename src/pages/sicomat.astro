@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Reserve from '../components/Reserve.astro';
+import { sicomat } from '../data/chiffres';
+
+const cycle = ['Réception', 'Classement', 'Entrée', 'Mutation', 'Inventaire', 'Réforme'];
+const interconnexions = [
+  { nom: 'Direction Générale des Impôts', statut: 'En service', texte: "Récupération en temps réel du Numéro d'Identification Fiscale (NIF) des contribuables." },
+  { nom: 'Direction Générale du Budget', statut: 'En service', texte: 'Intégration automatique des bons d\'achat validés par le Contrôle financier, sans double saisie.' },
+  { nom: 'Direction Générale du Trésor et de la Comptabilité Publique', statut: 'En perspective', texte: "Faciliter l'établissement du bilan d'ouverture patrimonial de l'État." },
+  { nom: 'Direction Générale des Marchés Publics', statut: 'En perspective', texte: 'Chargement automatique des numéros de marché et de contrat, application systématique des pénalités.' },
+];
+const perspectives = [
+  'Renforcer la formation et l\'assistance technique des comptables-matières.',
+  "Développer des outils d'inventaire et d'immatriculation des biens sur le terrain.",
+  "Intégrer des tableaux de bord dynamiques, des modules d'analyse et de suivi des sommiers.",
+  "Renforcer l'interopérabilité avec les autres systèmes de gestion publique.",
+  'Améliorer la cybersécurité pour protéger les données patrimoniales.',
+  'Poursuivre le déploiement dans tous les bureaux comptables et consolider l\'accompagnement des utilisateurs.',
+];
+---
+<Base titre="SICOMAT" description="SICOMAT, le Système Intégré de la Comptabilité-Matières qui modernise la gestion du patrimoine mobilier, immobilier et incorporel de l'État du Mali.">
+  <PageHero
+    surtitre="Transformation numérique"
+    titre="SICOMAT, Système Intégré de la Comptabilité-Matières"
+    chapo="Développé pour moderniser et fiabiliser la gestion du patrimoine mobilier, immobilier et incorporel de l'État, SICOMAT constitue le fichier centralisateur des biens de l'État."
+  />
+
+  <section class="section">
+    <div class="conteneur deux">
+      <div class="prose">
+        <h2>Un outil de bonne gouvernance</h2>
+        <p>
+          Mis en place en {sicomat.creation} sous la forme d'un premier logiciel de gestion, SICOMAT a été renforcé et
+          remplacé en {sicomat.versionActuelle} par sa version actuelle, plus complète et interconnectée, grâce à l'appui
+          de la Cellule d'Appui à l'Informatisation des Services Fiscaux et Financiers (CAISFF).
+        </p>
+        <p>
+          Le système prend en charge l'ensemble des procédures de la comptabilité-matières. Il enregistre chaque
+          acquisition de bien public dès sa réception, la classe selon sa nature et sa valeur, suit ses mouvements et
+          permet des inventaires réguliers. Sa base centralisée offre aux bureaux comptables une information exhaustive,
+          sincère et à jour, conforme au Plan comptable de l'État.
+        </p>
+        <p>
+          SICOMAT est aujourd'hui déployé dans plus de {sicomat.bureaux} bureaux comptables : institutions, départements
+          ministériels, organismes publics et autorités indépendantes. Il est porté par la
+          <a href="/organisation/cellule-comptabilite-informatique-statistique/">Cellule de la Comptabilité, de l'Informatique et de la Statistique</a>.
+        </p>
+      </div>
+      <div>
+        <h2 class="h-cycle">Le cycle de vie d'un bien</h2>
+        <ol class="cycle">
+          {cycle.map((c, i) => <li><span>{String(i + 1).padStart(2, '0')}</span>{c}</li>)}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--blanc" aria-labelledby="t-inter">
+    <div class="conteneur">
+      <p class="surtitre">Interopérabilité</p>
+      <h2 id="t-inter">Connecté aux systèmes de l'État</h2>
+      <div class="grille">
+        {interconnexions.map((x) => (
+          <div class="carte">
+            <span class:list={['pastille', { 'pastille--or': x.statut !== 'En service' }]}>{x.statut}</span>
+            <h3 class="inter__nom">{x.nom}</h3>
+            <p>{x.texte}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur deux">
+      <div>
+        <h2>Perspectives</h2>
+        <ul class="liste-coches">{perspectives.map((p) => <li>{p}</li>)}</ul>
+      </div>
+      <div>
+        <h2>Espace utilisateurs</h2>
+        <p>Comptables-matières : guides, formations et assistance.</p>
+        <Reserve label="Guides d'utilisation, calendrier des formations et contact de l'assistance SICOMAT" detail="Le lien d'accès à l'application ne sera publié qu'après validation par la CCIS (application interne, non exposée sur ce site)." />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .deux { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--s-8); align-items: start; }
+  .h-cycle { font-size: var(--t-xl); }
+  .cycle { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); counter-reset: c; }
+  .cycle li { margin: 0; display: flex; align-items: center; gap: var(--s-3); padding: var(--s-4); background: var(--surface); border: 1px solid var(--trait); border-radius: var(--rayon-lg); font-weight: 600; color: var(--vert-900); }
+  .cycle span { font-family: var(--f-titre); font-size: var(--t-lg); color: var(--or-700); font-variant-numeric: tabular-nums; }
+  .inter__nom { margin-top: var(--s-3); }
+  @media (max-width: 900px) { .deux { grid-template-columns: 1fr; gap: var(--s-7); } }
+</style>

@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+---
+<Base titre="Rechercher" indexer={false} description="Rechercher dans le site de la DGABE.">
+  <PageHero surtitre="Recherche" titre="Rechercher sur le site" />
+  <section class="section">
+    <div class="conteneur etroit">
+      <form class="recherche" role="search" action="/recherche/" method="get">
+        <label for="q" class="sr-only">Termes recherchés</label>
+        <input id="q" name="q" type="search" autocomplete="off" placeholder="Ex. : bail, logement, SICOMAT, véhicule" maxlength="120" />
+        <button class="btn btn--plein" type="submit">Rechercher</button>
+      </form>
+      <p id="etat" class="etat" aria-live="polite"></p>
+      <ol id="resultats" class="resultats"></ol>
+      <noscript><p>La recherche nécessite JavaScript. Utilisez le menu ou le <a href="/sitemap-index.xml">plan du site</a>.</p></noscript>
+    </div>
+  </section>
+</Base>
+<script type="module" src="/js/recherche.js" is:inline></script>
+<style>
+  .recherche { display: flex; gap: var(--s-3); }
+  .recherche input {
+    flex: 1; min-width: 0; min-height: 52px; padding: 0 var(--s-4);
+    font: inherit; font-size: var(--t-lg);
+    border: 1.5px solid var(--trait-fort); border-radius: var(--rayon); background: var(--surface); color: var(--encre);
+  }
+  .recherche input:focus { outline: none; border-color: var(--vert-700); box-shadow: var(--focus); }
+  .recherche .btn { min-height: 52px; }
+  .etat { margin: var(--s-5) 0; color: var(--muet); font-size: var(--t-sm); }
+  .resultats { list-style: none; padding: 0; margin: 0; }
+  .resultats :global(li) { padding: var(--s-4) 0; border-bottom: 1px solid var(--trait); margin: 0; }
+  .resultats :global(a) { font-family: var(--f-titre); font-size: var(--t-lg); font-weight: 600; }
+  .resultats :global(p) { margin: var(--s-2) 0 0; font-size: var(--t-sm); color: var(--encre-2); }
+  .resultats :global(mark) { background: var(--or-100); color: inherit; padding: 0 2px; border-radius: 2px; }
+  @media (max-width: 480px) { .recherche { flex-direction: column; } }
+</style>

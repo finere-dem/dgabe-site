@@ -1,0 +1,92 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Reserve from '../../components/Reserve.astro';
+import { structures, type Structure } from '../../data/structures';
+import { demarches } from '../../data/demarches';
+
+export function getStaticPaths() {
+  return structures.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Structure };
+const liees = demarches.filter((d) => d.structureSlug === s.slug);
+const autres = structures.filter((x) => x.slug !== s.slug);
+const responsable = s.type === 'cellule' ? 'Chef de Cellule' : 'Sous-directeur';
+---
+<Base titre={s.nom} description={s.resume}>
+  <PageHero
+    surtitre={`${s.type === 'cellule' ? 'Cellule en staff' : 'Sous-direction'} · ${s.sigle}`}
+    titre={s.nom}
+    chapo={s.resume}
+    fil={[{ label: 'Organisation', href: '/organisation/' }]}
+  />
+
+  <section class="section">
+    <div class="conteneur grille-structure">
+      <div>
+        <h2>Attributions</h2>
+        <ul class="liste-coches">{s.missions.map((m) => <li>{m}</li>)}</ul>
+        <p class="base">Base : Décret n°2017-0240/P-RM du 13 mars 2017, {s.article.toLowerCase()}.</p>
+
+        {s.divisions && (
+          <>
+            <h2 class="mt">Divisions et sections</h2>
+            <div class="divisions">
+              {s.divisions.map((d) => (
+                <article class="carte division">
+                  <h3>{d.nom}</h3>
+                  <ul>{d.missions.map((m) => <li>{m}</li>)}</ul>
+                  <div class="sections">
+                    <span class="sections__titre">Sections</span>
+                    <ul>{d.sections.map((sec) => <li class="pastille">{sec}</li>)}</ul>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+
+      <aside class="cote" data-pagefind-ignore>
+        <div class="carte">
+          <h2 class="cote__titre">Responsable</h2>
+          <Reserve variante="image" ratio="1-1" label={`Photo du ${responsable}`} />
+          <p class="cote__nom"><Reserve variante="ligne" label={`nom du ${responsable}`} /></p>
+          <p class="cote__nom"><Reserve variante="ligne" label="téléphone et courriel du service" /></p>
+        </div>
+        {liees.length > 0 && (
+          <div class="carte">
+            <h2 class="cote__titre">Démarches associées</h2>
+            <ul class="liens">{liees.map((d) => <li><a href={`/demarches/${d.slug}/`}>{d.titre}</a></li>)}</ul>
+          </div>
+        )}
+        <div class="carte">
+          <h2 class="cote__titre">Autres structures</h2>
+          <ul class="liens">{autres.map((x) => <li><a href={`/organisation/${x.slug}/`}>{x.nom}</a></li>)}</ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .grille-structure { display: grid; grid-template-columns: 1fr 340px; gap: var(--s-8); align-items: start; }
+  .base { font-size: var(--t-sm); color: var(--muet); }
+  .mt { margin-top: var(--s-7); }
+  .divisions { display: grid; gap: var(--s-5); }
+  .division h3 { color: var(--vert-800); }
+  .division ul { font-size: var(--t-sm); color: var(--encre-2); }
+  .sections { border-top: 1px solid var(--trait); padding-top: var(--s-4); margin-top: var(--s-4); }
+  .sections__titre { display: block; font-size: var(--t-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--or-700); margin-bottom: var(--s-2); }
+  .sections ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .sections li { margin: 0; }
+  .cote { display: flex; flex-direction: column; gap: var(--s-5); position: sticky; top: 140px; }
+  .cote__titre { font-family: var(--f-texte); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muet); margin-bottom: var(--s-4); }
+  .cote__nom { margin: var(--s-3) 0 0; }
+  .liens { list-style: none; padding: 0; margin: 0; font-size: var(--t-sm); }
+  .liens li + li { margin-top: var(--s-3); }
+  @media (max-width: 960px) {
+    .grille-structure { grid-template-columns: 1fr; }
+    .cote { position: static; }
+  }
+</style>

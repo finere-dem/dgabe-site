@@ -1,0 +1,58 @@
+---
+// Emplacement reserve : signale visiblement un contenu que la DGABE doit fournir.
+// Rechercher "Reserve" dans le code pour lister tout ce qui reste a completer.
+interface Props {
+  label: string;
+  detail?: string;
+  variante?: 'bloc' | 'image' | 'ligne';
+  ratio?: '4-3' | '16-9' | '1-1' | '3-4';
+}
+const { label, detail, variante = 'bloc', ratio = '4-3' } = Astro.props;
+---
+{variante === 'ligne' ? (
+  <span class="reserve-ligne" data-pagefind-ignore>À fournir : {label}</span>
+) : (
+  <div class:list={['reserve', `reserve--${variante}`, variante === 'image' && `ratio-${ratio}`]} role="note" data-pagefind-ignore>
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="3 3"/><path d="M12 8v8M8 12h8"/></svg>
+    <span class="reserve__label">Emplacement réservé</span>
+    <strong>{label}</strong>
+    {detail && <span class="reserve__detail">{detail}</span>}
+  </div>
+)}
+<style>
+  .reserve {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    text-align: center;
+    padding: var(--s-5);
+    border: 1.5px dashed var(--trait-fort);
+    border-radius: var(--rayon-lg);
+    background:
+      repeating-linear-gradient(135deg, transparent 0 10px, rgb(11 93 59 / 3%) 10px 20px),
+      var(--vert-50);
+    color: var(--muet);
+    font-size: var(--t-sm);
+    width: 100%;
+  }
+  .reserve svg { width: 28px; height: 28px; color: var(--vert-600); margin-bottom: 4px; }
+  .reserve strong { color: var(--vert-800); font-weight: 600; }
+  .reserve__label { font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; color: var(--or-700); }
+  .reserve__detail { font-size: var(--t-xs); max-width: 40ch; }
+  .ratio-4-3 { aspect-ratio: 4 / 3; }
+  .ratio-16-9 { aspect-ratio: 16 / 9; }
+  .ratio-1-1 { aspect-ratio: 1 / 1; }
+  .ratio-3-4 { aspect-ratio: 3 / 4; }
+  .reserve-ligne {
+    display: inline-block;
+    padding: 0 8px;
+    border: 1px dashed var(--trait-fort);
+    border-radius: 4px;
+    background: var(--vert-50);
+    color: var(--muet);
+    font-size: 0.9em;
+    font-style: italic;
+  }
+</style>

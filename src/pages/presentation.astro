@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Reserve from '../components/Reserve.astro';
+
+const attributions = [
+  "Recenser, immatriculer, suivre l'affectation et l'entretien des logements et des bâtiments appartenant à l'État.",
+  "Conclure des baux pour le compte de l'État, en relation avec le service chargé des Domaines et après avis du Ministre chargé des Finances.",
+  "Concevoir et veiller à l'application de la réglementation en matière d'affectation des logements.",
+  "Assurer la gestion de toutes questions relatives à la réforme du matériel et des équipements de l'État devenus sans emploi.",
+  "Organiser l'approvisionnement des services publics en matériels et équipements durables, avec les services techniques du ministère chargé des Finances et les Directions administratives et financières.",
+  "Recenser le matériel et les équipements de l'État, procéder à leur immatriculation et suivre leur mouvement.",
+  "Produire des états trimestriels et l'inventaire annuel des matériels et équipements durables affectés aux départements ministériels.",
+  "Préparer, exécuter et suivre les décisions du Gouvernement dans le cadre de la réforme des entreprises publiques.",
+  "Gérer les opérations afférentes aux participations de l'État dans le capital des sociétés.",
+];
+
+const reperes = [
+  { date: '29 septembre 2000', titre: 'Création', texte: "L'Ordonnance n°00-067/P-RM crée la DGABE. Elle hérite de la section du parc outil, le « Garage administratif », devenue depuis la Division Matériel de Transport." },
+  { date: '28 mai 2001', titre: 'Ratification', texte: "La Loi n°01-012 ratifie l'ordonnance de création." },
+  { date: '13 mars 2017', titre: 'Nouvelle organisation', texte: "Le Décret n°2017-0240/P-RM fixe l'organisation et les modalités de fonctionnement actuelles : trois cellules et trois sous-directions." },
+  { date: '5 mars 2019', titre: 'Cadre organique', texte: 'Le Décret n°2019-0182/P-RM fixe le cadre organique du service.' },
+  { date: 'Septembre 2022', titre: 'Services régionaux', texte: "Les Décrets n°2022-0535/PT-RM et n°2022-0545/PT-RM créent les services régionaux et subrégionaux et en fixent le cadre organique." },
+];
+---
+<Base titre="Présentation et missions" description="Création, missions et attributions de la Direction Générale de l'Administration des Biens de l'État (DGABE) du Mali.">
+  <PageHero
+    surtitre="La DGABE"
+    titre="Présentation et missions"
+    chapo="Service central de l'État, la DGABE traduit en programmes la politique du Gouvernement en matière de patrimoine bâti, de patrimoine mobilier corporel et incorporel, et veille à l'application de la réglementation de la comptabilité des matières."
+    fil={[{ label: 'La DGABE', href: '/presentation/' }]}
+  />
+
+  <section class="section">
+    <div class="conteneur deux-col">
+      <div class="prose">
+        <h2>Notre mission</h2>
+        <p>
+          Créée par l'Ordonnance n°00-067/P-RM du 29 septembre 2000, ratifiée par la Loi n°01-012 du 28 mai 2001, la
+          Direction Générale de l'Administration des Biens de l'État a pour mission de traduire, sous forme de
+          programmes, les orientations de la politique de l'État en matière de gestion du patrimoine bâti, du patrimoine
+          mobilier corporel et incorporel de l'État, et de veiller à l'application de la réglementation relative à la
+          comptabilité des matières.
+        </p>
+        <h3>À ce titre, elle est chargée de :</h3>
+        <ul class="liste-coches">
+          {attributions.map((a) => <li>{a}</li>)}
+        </ul>
+      </div>
+
+      <aside class="encadre">
+        <h2 class="encadre__titre">Gouvernance</h2>
+        <dl>
+          <dt>Tutelle</dt>
+          <dd>Ministère chargé des Biens de l'État <br /><Reserve variante="ligne" label="intitulé exact du ministère" /></dd>
+          <dt>Directeur général</dt>
+          <dd>Nommé par décret pris en Conseil des ministres, sur proposition du ministre chargé des Biens de l'État. <br /><Reserve variante="ligne" label="nom du Directeur général" /></dd>
+          <dt>Directeur général adjoint</dt>
+          <dd>Nommé par arrêté du ministre, sur proposition du Directeur général. Il remplace le Directeur général en cas d'absence ou d'empêchement. <br /><Reserve variante="ligne" label="nom du Directeur général adjoint" /></dd>
+        </dl>
+        <a class="lien-fleche" href="/organisation/">Voir l'organigramme</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--blanc" aria-labelledby="t-reperes">
+    <div class="conteneur">
+      <p class="surtitre">Historique</p>
+      <h2 id="t-reperes">Repères</h2>
+      <ol class="frise">
+        {reperes.map((r) => (
+          <li class="reveler">
+            <span class="frise__date">{r.date}</span>
+            <h3>{r.titre}</h3>
+            <p>{r.texte}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur deux-col">
+      <div>
+        <h2>Vision et valeurs</h2>
+        <Reserve label="Vision, valeurs et engagements de la DGABE" detail="Quelques lignes validées par la Direction générale (par exemple : transparence, redevabilité, service à l'usager)." />
+      </div>
+      <div>
+        <h2>Plan stratégique</h2>
+        <Reserve label="Axes du plan stratégique en cours" detail="Période couverte, objectifs et document PDF téléchargeable si disponible." />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .deux-col { display: grid; grid-template-columns: 1.6fr 1fr; gap: var(--s-8); align-items: start; }
+  .encadre { position: sticky; top: 140px; background: var(--surface); border: 1px solid var(--trait); border-top: 4px solid var(--vert-700); border-radius: var(--rayon-lg); padding: var(--s-6); box-shadow: var(--ombre); }
+  .encadre__titre { font-size: var(--t-xl); }
+  .encadre dl { margin: 0 0 var(--s-5); }
+  .encadre dt { font-size: var(--t-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--or-700); margin-top: var(--s-4); }
+  .encadre dd { margin: 4px 0 0; font-size: var(--t-sm); color: var(--encre-2); }
+
+  .frise { list-style: none; padding: 0; margin: var(--s-6) 0 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--s-5); counter-reset: r; }
+  .frise li { margin: 0; position: relative; padding-top: var(--s-6); border-top: 2px solid var(--trait-fort); }
+  .frise li::before { content: ''; position: absolute; top: -9px; left: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--vert-700); box-shadow: 0 0 0 4px var(--surface); }
+  .frise__date { display: block; font-size: var(--t-xs); font-weight: 700; color: var(--or-700); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: var(--s-2); }
+  .frise h3 { font-size: var(--t-lg); margin-bottom: var(--s-2); }
+  .frise p { font-size: var(--t-sm); color: var(--encre-2); margin: 0; }
+
+  @media (max-width: 960px) {
+    .deux-col { grid-template-columns: 1fr; gap: var(--s-7); }
+    .encadre { position: static; }
+    .frise { grid-template-columns: 1fr; gap: 0; border-left: 2px solid var(--trait-fort); margin-left: 7px; }
+    .frise li { border-top: 0; padding: 0 0 var(--s-6) var(--s-6); }
+    .frise li::before { top: 2px; left: -9px; }
+  }
+</style>

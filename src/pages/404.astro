@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base titre="Page introuvable" indexer={false}>
+  <section class="section">
+    <div class="conteneur etroit introuvable">
+      <p class="code">404</p>
+      <h1>Page introuvable</h1>
+      <p class="chapo">La page demandée n'existe pas ou a été déplacée.</p>
+      <div class="actions">
+        <a class="btn btn--plein" href="/">Retour à l'accueil</a>
+        <a class="btn btn--contour" href="/recherche/">Rechercher</a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .introuvable { text-align: center; padding-block: var(--s-8); }
+  .introuvable .chapo { margin-inline: auto; }
+  .code { font-family: var(--f-titre); font-size: 6rem; font-weight: 700; line-height: 1; color: var(--vert-100); -webkit-text-stroke: 2px var(--vert-700); margin-bottom: var(--s-4); }
+  .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
+</style>

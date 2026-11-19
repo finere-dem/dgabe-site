@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Reserve from '../components/Reserve.astro';
+import { directionsRegionales } from '../data/structures';
+---
+<Base titre="Directions régionales" description="Les directions régionales de l'administration des biens de l'État (DRABE) du Mali : Kayes, Koulikoro, Sikasso, Mopti et Gao.">
+  <PageHero
+    surtitre="La DGABE"
+    titre="Directions régionales"
+    chapo="Créés par le Décret n°2022-0535/PT-RM du 9 septembre 2022, dont le cadre organique est fixé par le Décret n°2022-0545/PT-RM du 15 septembre 2022, les services régionaux et subrégionaux représentent la DGABE au plus près des usagers."
+    fil={[{ label: 'La DGABE', href: '/presentation/' }]}
+  />
+  <section class="section">
+    <div class="conteneur">
+      <h2>Cinq directions fonctionnelles</h2>
+      <div class="grille">
+        {directionsRegionales.map((d) => (
+          <article class="carte drabe">
+            <span class="pastille">Fonctionnelle</span>
+            <h3>Direction régionale de {d.region}</h3>
+            <dl>
+              <dt>Directeur régional</dt><dd><Reserve variante="ligne" label="nom" /></dd>
+              <dt>Adresse</dt><dd><Reserve variante="ligne" label="adresse" /></dd>
+              <dt>Téléphone</dt><dd><Reserve variante="ligne" label="numéro" /></dd>
+            </dl>
+          </article>
+        ))}
+      </div>
+      <div class="autres carte">
+        <h2>Dans les autres régions</h2>
+        <p>
+          En attendant la mise en place des directions régionales dans les autres régions, la DGABE y est représentée
+          par les Directions régionales des Domaines et du Cadastre. Au niveau des cercles, des Bureaux de
+          l'Administration des Biens de l'État sont prévus par le Décret n°2017-0240/P-RM (article 30).
+        </p>
+      </div>
+      <div class="carte-reserve">
+        <Reserve variante="image" ratio="16-9" label="Carte du Mali avec l'implantation des directions régionales" detail="Fichier SVG ou PNG haute définition, validé par la DGABE." />
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .drabe h3 { margin-top: var(--s-3); }
+  .drabe dl { margin: 0; font-size: var(--t-sm); }
+  .drabe dt { font-size: var(--t-xs); color: var(--muet); margin-top: var(--s-3); }
+  .drabe dd { margin: 2px 0 0; }
+  .autres { margin-top: var(--s-7); border-left: 4px solid var(--or-500); }
+  .autres h2 { font-size: var(--t-xl); }
+  .carte-reserve { margin-top: var(--s-7); }
+</style>

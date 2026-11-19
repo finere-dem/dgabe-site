@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Reserve from '../../components/Reserve.astro';
+import { demarches } from '../../data/demarches';
+---
+<Base titre="Démarches" description="Bail administratif, logement administratif, admission de véhicule, réforme de matériel : les démarches auprès de la DGABE expliquées étape par étape.">
+  <PageHero
+    surtitre="Usagers et services publics"
+    titre="Démarches"
+    chapo="Les principales procédures conduites par la DGABE, expliquées étape par étape. Pour toute question, la Cellule d'Accueil et d'Orientation vous renseigne."
+  />
+  <section class="section">
+    <div class="conteneur">
+      <div class="liste">
+        {demarches.map((d, i) => (
+          <a class="carte demarche reveler" href={`/demarches/${d.slug}/`}>
+            <span class="demarche__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <span class="pastille">{d.public}</span>
+              <h2 class="demarche__titre">{d.titre}</h2>
+              <p>{d.resume}</p>
+              <span class="lien-fleche">Voir les {d.etapes.length} étapes</span>
+            </div>
+          </a>
+        ))}
+      </div>
+      <div class="formulaires">
+        <h2>Formulaires et modèles</h2>
+        <Reserve label="Formulaires téléchargeables (PDF)" detail="Modèles de demande de logement, de demande d'admission de véhicule, de procès-verbal de réforme, etc., fournis et validés par la DGABE." />
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .liste { display: grid; gap: var(--s-4); }
+  .demarche { display: grid; grid-template-columns: 72px 1fr; gap: var(--s-5); align-items: start; padding: var(--s-6); }
+  .demarche__num { font-family: var(--f-titre); font-size: 2.5rem; font-weight: 700; color: var(--vert-100); line-height: 1; -webkit-text-stroke: 1px var(--vert-600); }
+  .demarche__titre { font-size: var(--t-xl); margin: var(--s-3) 0 var(--s-2); }
+  .demarche p { color: var(--encre-2); }
+  .formulaires { margin-top: var(--s-8); }
+  @media (max-width: 560px) { .demarche { grid-template-columns: 1fr; gap: var(--s-2); padding: var(--s-5); } }
+</style>

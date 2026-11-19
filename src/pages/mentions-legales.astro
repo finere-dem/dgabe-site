@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Reserve from '../components/Reserve.astro';
+import { site } from '../data/site';
+---
+<Base titre="Mentions légales" description="Mentions légales, données personnelles, sécurité et accessibilité du site de la DGABE.">
+  <PageHero titre="Mentions légales" surtitre="Informations" />
+  <section class="section">
+    <div class="conteneur prose">
+      <h2>Éditeur</h2>
+      <p>{site.nom} ({site.sigle}), {site.pays}.</p>
+      <p>Directeur de la publication : <Reserve variante="ligne" label="nom et fonction" /></p>
+      <p>Adresse : <Reserve variante="ligne" label="adresse du siège" /></p>
+
+      <h2>Hébergement</h2>
+      <Reserve label="Hébergeur du site" detail="Raison sociale, adresse et pays de l'hébergeur retenu (de préférence une infrastructure publique nationale)." />
+
+      <h2>Données personnelles</h2>
+      <p>
+        Ce site ne dépose aucun cookie, n'utilise aucun outil de mesure d'audience tiers et ne charge aucune ressource
+        externe (polices, scripts, cartes). La recherche s'effectue entièrement dans votre navigateur.
+      </p>
+      <p>Les journaux techniques du serveur sont conservés pour la sécurité du service : <Reserve variante="ligne" label="durée de conservation et contact du responsable" /></p>
+
+      <h2>Sécurité</h2>
+      <p>
+        Le site public est composé de pages statiques, sans base de données ni espace de connexion exposé. Pour signaler
+        une vulnérabilité, écrivez à : <Reserve variante="ligne" label="adresse de signalement sécurité" />
+      </p>
+
+      <h2>Propriété intellectuelle et réutilisation</h2>
+      <p>
+        Les textes juridiques reproduits sont des documents publics. Les autres contenus (textes, chiffres, images) sont
+        la propriété de la DGABE : <Reserve variante="ligne" label="conditions de réutilisation" />
+      </p>
+
+      <h2 id="accessibilite">Accessibilité</h2>
+      <p>
+        Le site est conçu pour respecter les recommandations WCAG 2.1 de niveau AA : navigation complète au clavier, lien
+        d'accès direct au contenu, contrastes renforcés, textes alternatifs, structure de titres cohérente et respect du
+        réglage « réduire les animations » du système.
+      </p>
+      <p>Pour signaler une difficulté d'accès : <Reserve variante="ligne" label="contact accessibilité" /></p>
+    </div>
+  </section>
+</Base>

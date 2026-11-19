@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Reserve from '../components/Reserve.astro';
+---
+<Base titre="Actualités" description="Actualités, communiqués et événements de la Direction Générale de l'Administration des Biens de l'État (DGABE).">
+  <PageHero surtitre="Information" titre="Actualités" chapo="Communiqués, activités et événements de la DGABE." />
+  <section class="section">
+    <div class="conteneur">
+      <div class="avis carte">
+        <h2>Rubrique en préparation</h2>
+        <p>
+          Les actualités seront publiées depuis l'espace d'administration sécurisé du site, après validation par la
+          Cellule d'Accueil et d'Orientation, chargée de la communication du service.
+        </p>
+      </div>
+      <div class="grille">
+        {[1, 2, 3, 4, 5, 6].map((n) => (
+          <article class="carte actu">
+            <Reserve variante="image" ratio="16-9" label={`Photo, article ${n}`} />
+            <Reserve variante="ligne" label="date, titre, résumé" />
+          </article>
+        ))}
+      </div>
+      <h2 class="mt">Communiqués</h2>
+      <Reserve label="Communiqués officiels (PDF)" detail="Liste datée des communiqués, avis et notes de service publics." />
+    </div>
+  </section>
+</Base>
+<style>
+  .avis { border-left: 4px solid var(--vert-700); margin-bottom: var(--s-6); }
+  .avis h2 { font-size: var(--t-xl); }
+  .actu { display: flex; flex-direction: column; gap: var(--s-4); padding: var(--s-4); }
+  .mt { margin-top: var(--s-8); }
+</style>

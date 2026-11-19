@@ -1,0 +1,90 @@
+---
+import '@fontsource-variable/public-sans';
+import '@fontsource/source-serif-4/latin-400.css';
+import '@fontsource/source-serif-4/latin-600.css';
+import '@fontsource/source-serif-4/latin-700.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+
+interface Props {
+  titre?: string;
+  description?: string;
+  indexer?: boolean;
+}
+const { titre, description = site.description, indexer = true } = Astro.props;
+// Version de demonstration : bandeau visible et pages exclues des moteurs de recherche.
+const demo = import.meta.env.PUBLIC_DEMO === '1';
+const titreComplet = titre ? `${titre} | ${site.sigle}` : `${site.sigle} | ${site.nom}`;
+const canonique = new URL(Astro.url.pathname, Astro.site);
+
+// Politique de securite du contenu (doublee par les en-tetes HTTP du serveur, cf. deploy/).
+// 'wasm-unsafe-eval' est requis par le moteur de recherche Pagefind (WebAssembly), rien d'autre.
+const csp = [
+  "default-src 'self'",
+  "script-src 'self' 'wasm-unsafe-eval'",
+  "style-src 'self'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join('; ');
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'GovernmentOrganization',
+  name: site.nom,
+  alternateName: site.sigle,
+  url: Astro.site?.toString(),
+  areaServed: { '@type': 'Country', name: 'Mali' },
+  foundingDate: '2000-09-29',
+};
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={csp} />}
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>{titreComplet}</title>
+    <meta name="description" content={description} />
+    {(!indexer || demo) && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonique} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#06301f" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_ML" />
+    <meta property="og:site_name" content={`${site.sigle}, ${site.pays}`} />
+    <meta property="og:title" content={titreComplet} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonique} />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    {demo && (
+      <div class="bandeau-demo" role="note">
+        Version de démonstration en cours de validation. Ce site n'est pas encore le site officiel de la DGABE.
+      </div>
+    )}
+    <Header />
+    <main id="contenu" tabindex="-1" data-pagefind-body={indexer ? '' : undefined}>
+      <slot />
+    </main>
+    <Footer />
+    <button class="haut" type="button" data-haut aria-label="Revenir en haut de la page">
+      <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke-width="2.5">
+        <circle class="haut__anneau-fond" cx="24" cy="24" r="20" />
+        <circle class="haut__anneau" cx="24" cy="24" r="20" stroke-dasharray="125.66" stroke-dashoffset="125.66" stroke-linecap="round" />
+      </svg>
+      <svg class="haut__fleche" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+    </button>
+    <script src="../scripts/defilement.ts"></script>
+  </body>
+</html>

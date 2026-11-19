@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Reserve from '../components/Reserve.astro';
+import { contact } from '../data/site';
+
+const lignes = [
+  { etq: 'Adresse du siège', val: contact.adresse, res: 'adresse complète du siège à Bamako' },
+  { etq: 'Boîte postale', val: contact.boitePostale, res: 'boîte postale' },
+  { etq: 'Téléphone', val: contact.telephone, res: 'standard téléphonique' },
+  { etq: 'Courriel', val: contact.email, res: 'adresse électronique officielle' },
+  { etq: "Horaires d'ouverture", val: contact.horaires, res: "jours et heures d'accueil du public" },
+];
+---
+<Base titre="Contact" description="Coordonnées de la Direction Générale de l'Administration des Biens de l'État (DGABE) et de sa Cellule d'Accueil et d'Orientation.">
+  <PageHero
+    surtitre="Nous joindre"
+    titre="Contact"
+    chapo="La Cellule d'Accueil et d'Orientation assure l'accueil et l'orientation des usagers de la DGABE."
+  />
+  <section class="section">
+    <div class="conteneur deux">
+      <div class="carte">
+        <h2>Coordonnées</h2>
+        <dl class="coord">
+          {lignes.map((l) => (
+            <div>
+              <dt>{l.etq}</dt>
+              <dd>{l.val ?? <Reserve variante="ligne" label={l.res} />}</dd>
+            </div>
+          ))}
+        </dl>
+        <a class="lien-fleche" href="/organisation/cellule-accueil-orientation/">La Cellule d'Accueil et d'Orientation</a>
+      </div>
+      <div class="col">
+        <Reserve variante="image" ratio="4-3" label="Plan d'accès au siège" detail="Image statique de plan (pas de carte externe intégrée, pour préserver la sécurité et la confidentialité des visiteurs)." />
+        <div class="carte securite">
+          <h2>Écrire à la DGABE</h2>
+          <p>
+            Le formulaire de contact sera activé avec l'espace d'administration sécurisé (protection anti-robots
+            sans service tiers, traitement par la Cellule d'Accueil et d'Orientation).
+          </p>
+          <p class="avert">
+            La DGABE ne vous demandera jamais de paiement ni de mot de passe par courriel ou par téléphone. En cas de
+            doute, présentez-vous au siège.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .deux { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-6); align-items: start; }
+  .col { display: flex; flex-direction: column; gap: var(--s-5); }
+  .coord { margin: 0 0 var(--s-5); }
+  .coord > div { padding: var(--s-3) 0; border-bottom: 1px solid var(--trait); }
+  .coord dt { font-size: var(--t-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--or-700); }
+  .coord dd { margin: 4px 0 0; }
+  .securite h2 { font-size: var(--t-xl); }
+  .avert { font-size: var(--t-sm); padding: var(--s-3) var(--s-4); background: var(--or-100); border-radius: var(--rayon); margin: 0; }
+  @media (max-width: 900px) { .deux { grid-template-columns: 1fr; } }
+</style>

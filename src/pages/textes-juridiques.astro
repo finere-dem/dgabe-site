@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { textes } from '../data/textes';
+
+const categories = [...new Set(textes.map((t) => t.categorie))];
+---
+<Base titre="Textes juridiques" description="Ordonnance de création, loi de ratification, décrets d'organisation et textes applicables à la gestion des biens de l'État au Mali.">
+  <PageHero
+    surtitre="Cadre juridique"
+    titre="Textes juridiques"
+    chapo="Les textes qui fondent et encadrent l'action de la DGABE. Les documents disponibles sont téléchargeables au format PDF ; les autres seront ajoutés au fur et à mesure de leur transmission."
+  />
+  <section class="section">
+    <div class="conteneur">
+      {categories.map((cat) => (
+        <section class="bloc" aria-labelledby={`cat-${cat}`}>
+          <h2 id={`cat-${cat}`}>{cat}</h2>
+          <ul class="textes">
+            {textes.filter((t) => t.categorie === cat).map((t) => (
+              <li class="texte">
+                <div class="texte__icone" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" /><path d="M14 3v6h6M8 13h8M8 17h5" /></svg>
+                </div>
+                <div class="texte__corps">
+                  <h3>{t.reference} <span class="texte__date">du {t.date}</span></h3>
+                  <p>{t.objet}</p>
+                </div>
+                {t.fichier ? (
+                  <a class="btn btn--contour texte__btn" href={t.fichier} download>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
+                    PDF<span class="sr-only"> : {t.reference}</span>
+                  </a>
+                ) : (
+                  <span class="texte__attente" data-pagefind-ignore>Document à venir</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  .bloc + .bloc { margin-top: var(--s-7); }
+  .bloc h2 { font-size: var(--t-xl); padding-bottom: var(--s-3); border-bottom: 2px solid var(--vert-700); }
+  .textes { list-style: none; padding: 0; margin: 0; }
+  .texte { display: grid; grid-template-columns: 44px 1fr auto; gap: var(--s-4); align-items: center; padding: var(--s-4) 0; border-bottom: 1px solid var(--trait); margin: 0; }
+  .texte__icone { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 10px; background: var(--vert-50); color: var(--vert-700); }
+  .texte__icone svg { width: 24px; height: 24px; }
+  .texte h3 { font-family: var(--f-texte); font-size: var(--t-md); font-weight: 700; margin: 0 0 2px; color: var(--encre); }
+  .texte__date { font-weight: 400; color: var(--muet); }
+  .texte p { margin: 0; font-size: var(--t-sm); color: var(--encre-2); }
+  .texte__btn { min-height: 40px; padding: 0 var(--s-4); }
+  .texte__attente { font-size: var(--t-xs); color: var(--muet); font-style: italic; white-space: nowrap; }
+  @media (max-width: 560px) {
+    .texte { grid-template-columns: 1fr; gap: var(--s-2); }
+    .texte__icone { display: none; }
+  }
+</style>

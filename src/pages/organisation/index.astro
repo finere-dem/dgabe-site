@@ -1,0 +1,107 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { cellules, sousDirections } from '../../data/structures';
+---
+<Base titre="Organisation" description="Organigramme de la DGABE : Direction générale, trois cellules en staff, trois sous-directions et leurs divisions, selon le Décret n°2017-0240/P-RM.">
+  <PageHero
+    surtitre="La DGABE"
+    titre="Organisation"
+    chapo="Conformément au Décret n°2017-0240/P-RM du 13 mars 2017, la DGABE comprend, autour de la Direction générale, trois cellules en staff et trois sous-directions en ligne, elles-mêmes organisées en six divisions et douze sections."
+    fil={[{ label: 'La DGABE', href: '/presentation/' }]}
+  />
+
+  <section class="section" aria-labelledby="t-organi">
+    <div class="conteneur">
+      <h2 id="t-organi" class="sr-only">Organigramme</h2>
+      <div class="organi">
+        <p id="organi-desc" class="sr-only">
+          Organigramme : la Direction générale, assistée d'un Directeur général adjoint, coiffe trois cellules en staff
+          ({cellules.map((c) => c.nom).join(', ')}) et trois sous-directions ({sousDirections.map((s) => s.nom).join(', ')}).
+        </p>
+        <div class="organi__dg">
+          <div class="noeud noeud--dg">
+            <span class="noeud__type">Direction générale</span>
+            <strong>Directeur général</strong>
+            <span class="noeud__sous">assisté du Directeur général adjoint</span>
+          </div>
+        </div>
+
+        <div class="organi__staff">
+          <span class="organi__etiquette">En staff</span>
+          <div class="organi__cellules">
+            {cellules.map((c) => (
+              <a class="noeud noeud--cellule" href={`/organisation/${c.slug}/`}>
+                <span class="noeud__type">{c.sigle}</span>
+                <strong>{c.nom}</strong>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div class="organi__ligne">
+          <span class="organi__etiquette">En ligne</span>
+          <div class="organi__sd">
+            {sousDirections.map((s) => (
+              <div class="colonne-sd">
+                <a class="noeud noeud--sd" href={`/organisation/${s.slug}/`}>
+                  <span class="noeud__type">{s.sigle}</span>
+                  <strong>{s.nom}</strong>
+                </a>
+                <ul class="divisions">
+                  {s.divisions?.map((d) => (
+                    <li>
+                      <span class="division__nom">{d.nom}</span>
+                      <ul>{d.sections.map((sec) => <li>{sec}</li>)}</ul>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      <p class="note">
+        Au niveau déconcentré, la DGABE est représentée par des Directions régionales de l'Administration des Biens de
+        l'État et, au niveau des cercles, par des Bureaux de l'Administration des Biens de l'État (article 30).{' '}
+        <a href="/directions-regionales/">Voir les directions régionales</a>.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .organi { display: flex; flex-direction: column; gap: var(--s-6); }
+  .organi__dg { display: flex; justify-content: center; position: relative; }
+  .organi__dg::after { content: ''; position: absolute; left: 50%; bottom: calc(-1 * var(--s-6)); height: var(--s-6); width: 2px; background: var(--trait-fort); }
+  .noeud { display: flex; flex-direction: column; gap: 2px; padding: var(--s-4) var(--s-5); border-radius: var(--rayon-lg); background: var(--surface); border: 1px solid var(--trait); color: inherit; text-decoration: none; box-shadow: var(--ombre); }
+  a.noeud { transition: transform 0.18s ease, box-shadow 0.18s ease; }
+  a.noeud:hover { transform: translateY(-2px); box-shadow: var(--ombre-forte); text-decoration: none; color: inherit; }
+  .noeud strong { font-family: var(--f-titre); font-weight: 600; color: var(--vert-900); line-height: 1.25; }
+  .noeud__type { font-size: var(--t-xs); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--or-700); }
+  .noeud__sous { font-size: var(--t-sm); color: var(--muet); }
+  .noeud--dg { background: var(--vert-900); border-color: var(--vert-900); text-align: center; min-width: 300px; }
+  .noeud--dg strong { color: #fff; font-size: var(--t-lg); }
+  .noeud--dg .noeud__type { color: var(--mali-or); }
+  .noeud--dg .noeud__sous { color: #b9cdc2; }
+  .noeud--sd { background: var(--vert-700); border-color: var(--vert-700); }
+  .noeud--sd strong { color: #fff; }
+  .noeud--sd .noeud__type { color: var(--mali-or); }
+
+  .organi__staff, .organi__ligne { border: 1px dashed var(--trait-fort); border-radius: var(--rayon-lg); padding: var(--s-6) var(--s-5) var(--s-5); position: relative; }
+  .organi__etiquette { position: absolute; top: -12px; left: var(--s-5); background: var(--papier); padding: 0 var(--s-2); font-size: var(--t-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muet); }
+  .organi__cellules, .organi__sd { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-4); }
+  .colonne-sd { display: flex; flex-direction: column; gap: var(--s-3); }
+  .divisions { list-style: none; padding: 0 0 0 var(--s-4); margin: 0; border-left: 2px solid var(--vert-100); display: flex; flex-direction: column; gap: var(--s-3); }
+  .divisions > li { margin: 0; background: var(--surface); border: 1px solid var(--trait); border-radius: var(--rayon); padding: var(--s-3) var(--s-4); }
+  .division__nom { display: block; font-weight: 650; color: var(--vert-800); font-size: var(--t-sm); }
+  .divisions ul { list-style: none; padding: 0; margin: var(--s-2) 0 0; }
+  .divisions ul li { margin: 4px 0 0; font-size: var(--t-xs); color: var(--muet); padding-left: 12px; position: relative; }
+  .divisions ul li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 4px; height: 4px; border-radius: 50%; background: var(--vert-600); }
+  .note { margin-top: var(--s-6); font-size: var(--t-sm); color: var(--muet); max-width: 80ch; }
+
+  @media (max-width: 900px) {
+    .organi__cellules, .organi__sd { grid-template-columns: 1fr; }
+    .noeud--dg { min-width: 0; width: 100%; }
+  }
+</style>

@@ -1,0 +1,314 @@
+---
+import Base from '../layouts/Base.astro';
+import Reserve from '../components/Reserve.astro';
+import { totalBatiments, totalConcessions, portefeuille, sicomat, fmt, milliards } from '../data/chiffres';
+import { demarches } from '../data/demarches';
+import { directionsRegionales } from '../data/structures';
+
+const domaines = [
+  {
+    titre: 'Patrimoine bâti',
+    href: '/organisation/sous-direction-patrimoine-bati/',
+    texte:
+      "Recensement, immatriculation, affectation et entretien des bâtiments administratifs et des logements de l'État. Conclusion et suivi des baux.",
+    icone: 'M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M9 11h.01M15 11h.01',
+  },
+  {
+    titre: 'Patrimoine mobilier',
+    href: '/organisation/sous-direction-patrimoine-mobilier-corporel/',
+    texte:
+      "Comptabilité des matières, inventaire des matériels et équipements, parc automobile de l'État, réforme des biens devenus sans emploi.",
+    icone: 'M3 7h18v10H3zM7 17v3M17 17v3M3 11h18M8 7V4h8v3',
+  },
+  {
+    titre: "Portefeuille de l'État",
+    href: '/organisation/sous-direction-portefeuille-reforme/',
+    texte:
+      "Suivi des participations de l'État dans le capital des sociétés, réforme des entreprises publiques, représentation aux assemblées générales.",
+    icone: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+  },
+];
+
+const chiffres = [
+  { valeur: totalBatiments, libelle: 'bâtiments publics recensés', note: 'Bamako, Kayes, Koulikoro, Sikasso, Ségou' },
+  { valeur: totalConcessions, libelle: 'concessions inventoriées', note: 'au titre du recensement national' },
+  { valeur: portefeuille.total, libelle: 'sociétés et entreprises publiques', note: 'suivies au plan national' },
+  { valeur: milliards(portefeuille.dividendes), suffixe: 'Md', libelle: `F CFA de dividendes en ${portefeuille.annee}`, note: "versés à l'État par ses participations", brut: true },
+  { valeur: sicomat.bureaux, prefixe: '+', libelle: 'bureaux comptables sur SICOMAT', note: 'comptabilité des matières numérique' },
+];
+---
+<Base>
+  <section class="hero">
+    <div class="conteneur hero__grille">
+      <div class="hero__texte">
+        <p class="surtitre">République du Mali · Service central de l'État</p>
+        <h1>Gérer, protéger et valoriser le patrimoine de l'État</h1>
+        <p class="chapo">
+          La Direction Générale de l'Administration des Biens de l'État veille sur les bâtiments, les logements, les
+          matériels et les participations financières du Mali, au service de l'administration et des citoyens.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--plein" href="/demarches/">Effectuer une démarche</a>
+          <a class="btn btn--contour" href="/presentation/">Découvrir la DGABE</a>
+        </div>
+      </div>
+      <div class="hero__visuel" data-parallaxe="0.06">
+        <Reserve variante="image" ratio="4-3" label="Photographie du siège de la DGABE" detail="Image haute définition, au moins 1600 px de large, droits d'usage confirmés." />
+        <div class="hero__badge">
+          <span class="hero__badge-num">{fmt(totalBatiments)}</span>
+          <span>bâtiments de l'État recensés</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="t-domaines">
+    <div class="conteneur">
+      <p class="surtitre">Nos domaines</p>
+      <h2 id="t-domaines">Trois patrimoines, une même exigence</h2>
+      <div class="grille domaines">
+        {domaines.map((d) => (
+          <a class="carte domaine reveler" href={d.href}>
+            <span class="domaine__icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d={d.icone} /></svg>
+            </span>
+            <h3>{d.titre}</h3>
+            <p>{d.texte}</p>
+            <span class="lien-fleche">En savoir plus</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--vert chiffres" aria-labelledby="t-chiffres">
+    <div class="conteneur">
+      <div class="chiffres__tete">
+        <div>
+          <p class="surtitre">En chiffres</p>
+          <h2 id="t-chiffres">Le patrimoine de l'État, mesuré</h2>
+        </div>
+        <a class="btn btn--or" href="/chiffres-cles/">Tous les chiffres clés</a>
+      </div>
+      <ul class="chiffres__liste">
+        {chiffres.map((c) => (
+          <li class="reveler">
+            <span class="chiffre">
+              {c.prefixe}{c.brut ? c.valeur : <span data-compteur={c.valeur}>{fmt(c.valeur as number)}</span>}{c.suffixe && <small> {c.suffixe}</small>}
+            </span>
+            <span class="chiffre__libelle">{c.libelle}</span>
+            <span class="chiffre__note">{c.note}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="chiffres__source">Source : DGABE, opérations de recensement et données du portefeuille public.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="t-mot">
+    <div class="conteneur mot">
+      <div class="mot__photo">
+        <Reserve variante="image" ratio="3-4" label="Portrait officiel du Directeur général" />
+      </div>
+      <div class="mot__texte">
+        <p class="surtitre">Le mot du Directeur général</p>
+        <h2 id="t-mot">Une administration au service d'un patrimoine commun</h2>
+        <Reserve label="Message du Directeur général" detail="Texte de 120 à 200 mots, signé (prénom, nom, titre), validé par la Direction générale." />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--blanc" aria-labelledby="t-demarches">
+    <div class="conteneur">
+      <div class="tete-section">
+        <div>
+          <p class="surtitre">Démarches</p>
+          <h2 id="t-demarches">Les procédures, étape par étape</h2>
+        </div>
+        <a class="lien-fleche" href="/demarches/">Toutes les démarches</a>
+      </div>
+      <div class="grille grille-2">
+        {demarches.map((d) => (
+          <a class="carte reveler" href={`/demarches/${d.slug}/`}>
+            <span class="pastille">{d.public}</span>
+            <h3 class="carte-titre">{d.titre}</h3>
+            <p>{d.resume}</p>
+            <span class="lien-fleche">{d.etapes.length} étapes</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="t-sicomat">
+    <div class="conteneur sicomat">
+      <div>
+        <p class="surtitre">Transformation numérique</p>
+        <h2 id="t-sicomat">SICOMAT, le registre numérique des biens de l'État</h2>
+        <p>
+          Le Système Intégré de la Comptabilité-Matières enregistre chaque bien public dès sa réception, suit ses
+          mouvements jusqu'à sa réforme et alimente le fichier centralisateur des biens de l'État. Il est interconnecté
+          avec les systèmes de la Direction Générale des Impôts et de la Direction Générale du Budget.
+        </p>
+        <a class="btn btn--plein" href="/sicomat/">Découvrir SICOMAT</a>
+      </div>
+      <ol class="sicomat__frise" aria-label="Étapes clés de SICOMAT">
+        <li><strong>{sicomat.creation}</strong><span>Premier logiciel de gestion de la comptabilité-matières</span></li>
+        <li><strong>{sicomat.versionActuelle}</strong><span>Version actuelle, plus complète et interconnectée, avec l'appui de la CAISFF</span></li>
+        <li><strong>+{sicomat.bureaux}</strong><span>Bureaux comptables équipés : institutions, ministères, organismes publics</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--blanc" aria-labelledby="t-actus">
+    <div class="conteneur">
+      <div class="tete-section">
+        <div>
+          <p class="surtitre">Actualités</p>
+          <h2 id="t-actus">Dernières nouvelles</h2>
+        </div>
+        <a class="lien-fleche" href="/actualites/">Toutes les actualités</a>
+      </div>
+      <div class="grille">
+        {[1, 2, 3].map((n) => (
+          <article class="carte actu">
+            <Reserve variante="image" ratio="16-9" label={`Photo de l'actualité ${n}`} />
+            <Reserve variante="ligne" label="date, titre et résumé" />
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="t-territoire">
+    <div class="conteneur territoire">
+      <div>
+        <p class="surtitre">Présence territoriale</p>
+        <h2 id="t-territoire">Cinq directions régionales opérationnelles</h2>
+        <p>
+          Créés par le Décret n°2022-0535/PT-RM du 9 septembre 2022, les services régionaux et subrégionaux
+          rapprochent l'administration des biens de l'État des usagers. Dans les autres régions, la DGABE est
+          représentée par les Directions régionales des Domaines et du Cadastre.
+        </p>
+        <a class="lien-fleche" href="/directions-regionales/">Voir les directions régionales</a>
+      </div>
+      <ul class="regions">
+        {directionsRegionales.map((d) => (
+          <li><span class="point" aria-hidden="true"></span>{d.region}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="conteneur">
+    <div class="bandeau-textes reveler">
+      <div>
+        <h2>Textes de référence</h2>
+        <p>Ordonnance de création, loi de ratification, décret d'organisation : consultez et téléchargez les textes qui fondent l'action de la DGABE.</p>
+      </div>
+      <a class="btn btn--or" href="/textes-juridiques/">Consulter les textes</a>
+    </div>
+  </section>
+</Base>
+
+<script src="../scripts/compteurs.ts"></script>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: var(--s-8) var(--s-9);
+    background:
+      radial-gradient(60% 80% at 100% 0%, rgb(252 209 22 / 14%), transparent 60%),
+      repeating-linear-gradient(0deg, rgb(11 93 59 / 5%) 0 1px, transparent 1px 40px),
+      repeating-linear-gradient(90deg, rgb(11 93 59 / 5%) 0 1px, transparent 1px 40px),
+      var(--vert-50);
+    border-bottom: 1px solid var(--trait);
+  }
+  .hero__grille { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: var(--s-8); align-items: center; }
+  .hero h1 { font-size: var(--t-3xl); max-width: 16ch; margin-bottom: var(--s-5); }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
+  .hero__visuel { position: relative; }
+  .hero__badge {
+    position: absolute; left: calc(-1 * var(--s-6)); bottom: calc(-1 * var(--s-5));
+    display: flex; flex-direction: column;
+    background: var(--surface); border: 1px solid var(--trait); border-left: 4px solid var(--or-500);
+    border-radius: var(--rayon-lg); padding: var(--s-4) var(--s-5);
+    box-shadow: var(--ombre-forte); font-size: var(--t-sm); color: var(--muet);
+  }
+  .hero__badge-num { font-family: var(--f-titre); font-size: 2rem; font-weight: 700; color: var(--vert-800); line-height: 1.1; font-variant-numeric: tabular-nums; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__texte > * { animation: monter 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+    .hero__texte > :nth-child(2) { animation-delay: 0.08s; }
+    .hero__texte > :nth-child(3) { animation-delay: 0.16s; }
+    .hero__texte > :nth-child(4) { animation-delay: 0.24s; }
+    .hero__visuel { animation: monter 0.9s 0.2s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  }
+  @keyframes monter { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+  .domaines { margin-top: var(--s-6); }
+  .domaine { padding: var(--s-6); }
+  .domaine__icone {
+    display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: var(--s-5);
+    border-radius: 12px; background: var(--vert-700); color: var(--mali-or);
+  }
+  .domaine__icone svg { width: 28px; height: 28px; }
+  .domaine p { color: var(--encre-2); }
+
+  .chiffres__tete, .tete-section { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s-4); margin-bottom: var(--s-6); }
+  .tete-section h2, .chiffres__tete h2 { margin: 0; }
+  .chiffres__liste { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid rgb(255 255 255 / 15%); }
+  .chiffres__liste li { margin: 0; padding: var(--s-5) var(--s-4) var(--s-5) 0; display: flex; flex-direction: column; gap: 6px; }
+  .chiffres__liste li + li { padding-left: var(--s-4); border-left: 1px solid rgb(255 255 255 / 15%); }
+  .chiffre { font-family: var(--f-titre); font-size: clamp(2rem, 1.4rem + 1.6vw, 2.75rem); font-weight: 700; color: #fff; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .chiffre small { font-size: 0.5em; color: var(--mali-or); }
+  .chiffre__libelle { font-weight: 600; color: #e8f0eb; }
+  .chiffre__note { font-size: var(--t-xs); color: #9fbcae; }
+  .chiffres__source { margin: var(--s-5) 0 0; font-size: var(--t-xs); color: #9fbcae; }
+
+  .mot { display: grid; grid-template-columns: 320px 1fr; gap: var(--s-7); align-items: center; }
+
+  .grille-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+  .carte-titre { font-size: var(--t-lg); margin-top: var(--s-3); }
+
+  .sicomat { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-8); align-items: center; }
+  .sicomat__frise { list-style: none; padding: 0; margin: 0; position: relative; }
+  .sicomat__frise::before { content: ''; position: absolute; left: 11px; top: 8px; bottom: 8px; width: 2px; background: var(--trait-fort); }
+  .sicomat__frise li { position: relative; padding-left: 44px; margin: 0 0 var(--s-5); display: flex; flex-direction: column; }
+  .sicomat__frise li::before { content: ''; position: absolute; left: 4px; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--surface); border: 3px solid var(--vert-700); }
+  .sicomat__frise strong { font-family: var(--f-titre); font-size: var(--t-xl); color: var(--vert-800); }
+  .sicomat__frise span { color: var(--encre-2); }
+
+  .actu { display: flex; flex-direction: column; gap: var(--s-4); padding: var(--s-4); }
+
+  .territoire { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--s-7); align-items: center; }
+  .regions { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
+  .regions li { margin: 0; display: flex; align-items: center; gap: var(--s-3); padding: var(--s-4); background: var(--surface); border: 1px solid var(--trait); border-radius: var(--rayon-lg); font-family: var(--f-titre); font-size: var(--t-lg); font-weight: 600; color: var(--vert-900); }
+  .point { width: 10px; height: 10px; border-radius: 50%; background: var(--mali-vert); box-shadow: 0 0 0 4px rgb(20 181 58 / 15%); }
+
+  .bandeau-textes {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-5);
+    margin-top: var(--s-6);
+    padding: var(--s-7);
+    border-radius: var(--rayon-lg);
+    background: linear-gradient(120deg, var(--vert-800), var(--vert-900));
+    color: #d6e4dc;
+  }
+  .bandeau-textes h2 { color: #fff; font-size: var(--t-xl); }
+  .bandeau-textes p { margin: 0; max-width: 60ch; }
+
+  @media (max-width: 1020px) {
+    .chiffres__liste { grid-template-columns: repeat(2, 1fr); }
+    .chiffres__liste li, .chiffres__liste li + li { padding: var(--s-5) var(--s-4) var(--s-5) 0; border-left: 0; border-bottom: 1px solid rgb(255 255 255 / 15%); }
+  }
+  @media (max-width: 900px) {
+    .hero__grille, .sicomat, .territoire, .mot { grid-template-columns: 1fr; gap: var(--s-7); }
+    .hero__badge { left: var(--s-4); }
+    .mot__photo { max-width: 280px; }
+  }
+  @media (max-width: 560px) {
+    .chiffres__liste { grid-template-columns: 1fr; }
+    .bandeau-textes { padding: var(--s-5); }
+  }
+</style>

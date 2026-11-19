@@ -1,0 +1,178 @@
+---
+import Logo from './Logo.astro';
+import { nav, site } from '../data/site';
+
+const path = Astro.url.pathname;
+const estActif = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const groupeActif = (item: (typeof nav)[number]) =>
+  estActif(item.href) || (item.children ?? []).some((c) => estActif(c.href));
+---
+<header class="entete">
+  <div class="bandeau-rm">
+    <div class="conteneur bandeau-rm__inner">
+      <span class="drapeau" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span><strong>{site.pays}</strong><span class="devise"> · {site.devise}</span></span>
+    </div>
+  </div>
+
+  <div class="conteneur barre">
+    <Logo />
+
+    <nav class="nav-bureau" aria-label="Navigation principale">
+      <ul>
+        {nav.map((item) => (
+          <li class:list={[{ 'a-sous-menu': item.children }]}>
+            <a href={item.href} aria-current={groupeActif(item) ? 'page' : undefined}>
+              {item.label}
+              {item.children && <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>}
+            </a>
+            {item.children && (
+              <ul class="sous-menu">
+                {item.children.map((c) => (
+                  <li><a href={c.href} aria-current={estActif(c.href) ? 'page' : undefined}>{c.label}</a></li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <a class="btn-recherche" href="/recherche/" aria-label="Rechercher sur le site">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+      <span class="btn-recherche__txt">Rechercher</span>
+    </a>
+
+    <details class="nav-mobile">
+      <summary aria-label="Ouvrir le menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        <span>Menu</span>
+      </summary>
+      <nav aria-label="Navigation mobile">
+        <ul>
+          <li><a href="/" aria-current={path === '/' ? 'page' : undefined}>Accueil</a></li>
+          {nav.flatMap((item) => (item.children ? item.children : [item])).map((l) => (
+            <li><a href={l.href} aria-current={estActif(l.href) ? 'page' : undefined}>{l.label}</a></li>
+          ))}
+          <li><a href="/recherche/">Rechercher</a></li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+  <div class="progression" aria-hidden="true"><span data-progression></span></div>
+</header>
+
+<style>
+  .entete {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgb(255 255 255 / 92%);
+    backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid var(--trait);
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, background-color 0.3s ease;
+  }
+  :global(html.entete-compacte) .entete { box-shadow: 0 6px 24px rgb(20 33 27 / 8%); background: rgb(255 255 255 / 96%); }
+  :global(html.entete-masquee) .entete { transform: translateY(-100%); }
+
+  .bandeau-rm { background: var(--vert-900); color: #d6e4dc; font-size: var(--t-xs); max-height: 32px; overflow: hidden; transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+  :global(html.entete-compacte) .bandeau-rm { max-height: 0; }
+  .barre { transition: min-height 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+  :global(html.entete-compacte) .barre { min-height: 64px; }
+
+  .progression { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; pointer-events: none; }
+  .progression span {
+    display: block; height: 100%;
+    background: linear-gradient(90deg, var(--mali-vert), var(--mali-or) 55%, var(--mali-rouge));
+    transform: scaleX(0); transform-origin: 0 50%;
+  }
+  .bandeau-rm__inner { display: flex; align-items: center; gap: 10px; min-height: 32px; }
+  .bandeau-rm strong { color: #fff; font-weight: 600; letter-spacing: 0.02em; }
+  .drapeau { display: inline-flex; width: 24px; height: 14px; border-radius: 2px; overflow: hidden; flex: none; }
+  .drapeau i { flex: 1; }
+  .drapeau i:nth-child(1) { background: var(--mali-vert); }
+  .drapeau i:nth-child(2) { background: var(--mali-or); }
+  .drapeau i:nth-child(3) { background: var(--mali-rouge); }
+
+  .barre { display: flex; align-items: center; gap: var(--s-5); min-height: 80px; }
+
+  .nav-bureau { margin-left: auto; }
+  .nav-bureau > ul { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
+  .nav-bureau li { margin: 0; position: relative; }
+  .nav-bureau a {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 10px 12px;
+    border-radius: var(--rayon);
+    color: var(--encre);
+    font-size: var(--t-sm);
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .nav-bureau a svg { width: 12px; height: 12px; }
+  .nav-bureau a:hover { background: var(--vert-50); color: var(--vert-900); }
+  .nav-bureau > ul > li > a[aria-current='page'] { color: var(--vert-700); font-weight: 650; box-shadow: inset 0 -2px 0 var(--or-500); border-radius: 0; }
+
+  .sous-menu {
+    position: absolute; top: 100%; left: 0;
+    min-width: 260px;
+    list-style: none; margin: 0; padding: 8px;
+    background: var(--surface);
+    border: 1px solid var(--trait);
+    border-radius: var(--rayon-lg);
+    box-shadow: var(--ombre-forte);
+    opacity: 0; visibility: hidden; transform: translateY(6px);
+    transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+  }
+  .sous-menu a { display: flex; width: 100%; }
+  .sous-menu a[aria-current='page'] { background: var(--vert-50); color: var(--vert-800); font-weight: 600; }
+  .a-sous-menu:hover .sous-menu,
+  .a-sous-menu:focus-within .sous-menu { opacity: 1; visibility: visible; transform: none; }
+
+  .btn-recherche {
+    display: inline-flex; align-items: center; gap: 8px;
+    min-height: 44px; padding: 0 14px;
+    border: 1px solid var(--trait-fort); border-radius: 999px;
+    color: var(--vert-800); font-size: var(--t-sm); font-weight: 600; text-decoration: none;
+  }
+  .btn-recherche:hover { background: var(--vert-50); text-decoration: none; }
+  .btn-recherche svg { width: 18px; height: 18px; }
+
+  .nav-mobile { display: none; position: relative; }
+  .nav-mobile summary {
+    list-style: none; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 44px; padding: 0 14px;
+    border-radius: var(--rayon);
+    background: var(--vert-700); color: #fff; font-weight: 600; font-size: var(--t-sm);
+  }
+  .nav-mobile summary::-webkit-details-marker { display: none; }
+  .nav-mobile summary svg { width: 20px; height: 20px; }
+  .nav-mobile nav {
+    position: absolute; right: 0; top: calc(100% + 8px);
+    width: min(88vw, 340px);
+    background: var(--surface);
+    border: 1px solid var(--trait);
+    border-radius: var(--rayon-lg);
+    box-shadow: var(--ombre-forte);
+    padding: 8px;
+  }
+  .nav-mobile ul { list-style: none; margin: 0; padding: 0; }
+  .nav-mobile li { margin: 0; }
+  .nav-mobile a { display: block; padding: 12px 14px; border-radius: var(--rayon); color: var(--encre); text-decoration: none; font-weight: 500; }
+  .nav-mobile a:hover, .nav-mobile a[aria-current='page'] { background: var(--vert-50); color: var(--vert-800); }
+
+  @media (max-width: 1140px) {
+    .btn-recherche__txt { display: none; }
+    .btn-recherche { padding: 0; width: 44px; justify-content: center; }
+  }
+  @media (max-width: 1060px) {
+    .nav-bureau { display: none; }
+    .btn-recherche { margin-left: auto; }
+    .nav-mobile { display: block; }
+  }
+  @media (max-width: 560px) {
+    .devise { display: none; }
+    .barre { gap: var(--s-3); min-height: 68px; }
+  }
+</style>
