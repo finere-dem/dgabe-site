@@ -6,8 +6,8 @@ dist/
 
 # Donnees de l'administration : ne JAMAIS publier dans ce depot public
 # (parc automobile, patrimoine bati, portefeuille, exports SICOMAT, bases de donnees).
-data/
-donnees/
+/data/
+/donnees/
 *.xlsx
 *.xls
 *.xlsm
